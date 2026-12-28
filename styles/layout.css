@@ -1,0 +1,242 @@
+.variant { display: none; }
+.variant-desktop { display: block; }
+
+@media (width < 1100px) {
+  .variant-desktop { display: none; }
+  .variant-tablet { display: block; }
+}
+
+@media (width < 600px) {
+  .variant-tablet { display: none; }
+  .variant-phone { display: block; }
+}
+
+.slide {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: var(--ratio);
+  background: var(--background);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.layer { position: absolute; }
+
+.copy {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.artwork {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.panel-clip { overflow: hidden; }
+
+.spine {
+  display: block;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.spine input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.spine img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: transform 360ms ease;
+}
+
+.spine:has(input:checked) { z-index: 1; }
+
+.spine input:checked + img {
+  transform: translateY(var(--book-lift));
+}
+
+.spine input:focus-visible + img {
+  outline: 2px solid #e8ab57;
+  outline-offset: 3px;
+}
+
+.plant-growth,
+.floating-book {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.plant-growth { animation: stem-sway 5.5s ease-in-out infinite; }
+
+.leaf-left {
+  transform-origin: 95% 85%;
+  animation: leaf-sway 4.2s ease-in-out infinite;
+}
+
+.leaf-right {
+  transform-origin: 5% 90%;
+  animation: leaf-sway 4.2s ease-in-out infinite reverse;
+}
+
+.floating-book { animation: book-float 5s ease-in-out infinite; }
+
+@keyframes stem-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@keyframes leaf-sway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+
+@keyframes book-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plant-growth, .leaf-left, .leaf-right, .floating-book { animation: none; }
+  .spine img { transition: none; }
+}
+
+.copy.one-line { white-space: nowrap; }
+
+
+
+
+/* Лампы и их лучи качаются вокруг точки крепления. */
+.swaying-lamp { animation: lamp-sway 4.2s ease-in-out infinite; }
+.swaying-lamp--right { animation-delay: -1.5s; }
+
+@keyframes lamp-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swaying-lamp { animation: none; }
+}
+
+.beam-dust {
+  overflow: hidden;
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+  mask-image: linear-gradient(transparent 8%, #000 40%, #000 80%, transparent 98%);
+}
+
+.beam-dust span {
+  position: absolute;
+  inset: 12% 9% 12%;
+  animation: beam-dust-drift 4.2s ease-in-out infinite;
+}
+
+@keyframes beam-dust-drift {
+  0% { transform: translate(-2%, 10%); opacity: 0; }
+  32%, 64% { opacity: 0.8; }
+  100% { transform: translate(3%, -12%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam-dust span { animation: none; opacity: 0.28; }
+}
+
+.beam-dust span:nth-child(1) {
+  animation-delay: -0.0s;
+  background:
+    radial-gradient(circle at 45% 24%, #ffebbacc 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 47% 68%, #ffebbacc 0 1.2px, transparent 2.05px),
+    radial-gradient(circle at 53% 30%, #ffebba99 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 64% 15%, #ffebbacc 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 66% 17%, #ffebba66 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 71% 67%, #ffebbacc 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 88% 69%, #ffebba66 0 1.05px, transparent 1.90px),
+    radial-gradient(circle at 34% 18%, #ffebbacc 0 1.05px, transparent 1.90px),
+    radial-gradient(circle at 30% 41%, #ffebbacc 0 1.05px, transparent 1.90px),
+    radial-gradient(circle at 55% 50%, #ffebbacc 0 1.05px, transparent 1.90px),
+    radial-gradient(circle at 18% 74%, #ffebbacc 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 69% 71%, #ffebba66 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 30% 82%, #ffebbacc 0 1.05px, transparent 1.90px);
+}
+
+.beam-dust span:nth-child(2) {
+  animation-delay: -1.4s;
+  background:
+    radial-gradient(circle at 74% 39%, #ffebba66 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 20% 68%, #ffebbacc 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 43% 49%, #ffebba66 0 1.05px, transparent 1.90px),
+    radial-gradient(circle at 55% 50%, #ffebba99 0 1.05px, transparent 1.90px),
+    radial-gradient(circle at 78% 41%, #ffebba66 0 1.05px, transparent 1.90px),
+    radial-gradient(circle at 21% 29%, #ffebba66 0 1.2px, transparent 2.05px),
+    radial-gradient(circle at 50% 83%, #ffebbacc 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 83% 26%, #ffebba66 0 1.2px, transparent 2.05px),
+    radial-gradient(circle at 65% 18%, #ffebbacc 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 61% 64%, #ffebba66 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 36% 15%, #ffebbacc 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 15% 82%, #ffebbacc 0 1.2px, transparent 2.05px),
+    radial-gradient(circle at 19% 58%, #ffebba99 0 0.65px, transparent 1.50px);
+}
+
+.beam-dust span:nth-child(3) {
+  animation-delay: -2.8s;
+  background:
+    radial-gradient(circle at 70% 38%, #ffebba66 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 41% 73%, #ffebba99 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 45% 41%, #ffebba66 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 79% 81%, #ffebbacc 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 77% 85%, #ffebba99 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 20% 67%, #ffebba66 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 64% 57%, #ffebba66 0 1.2px, transparent 2.05px),
+    radial-gradient(circle at 86% 66%, #ffebbacc 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 89% 44%, #ffebba99 0 1.05px, transparent 1.90px),
+    radial-gradient(circle at 60% 52%, #ffebba99 0 0.65px, transparent 1.50px),
+    radial-gradient(circle at 21% 17%, #ffebba99 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 79% 69%, #ffebba66 0 0.85px, transparent 1.70px),
+    radial-gradient(circle at 92% 24%, #ffebbacc 0 1.05px, transparent 1.90px);
+}
+
+
+/* Пыль дрейфует внутри конуса, который качается вместе с лампой. */
+.side-dust {
+  pointer-events: none;
+}
+
+.side-dust .beam-dust {
+  position: absolute;
+  inset: var(--beam-start, 0%) 0 0;
+  clip-path: polygon(39% 0, 61% 0, 100% 100%, 0 100%);
+  mask-image: linear-gradient(transparent, #000 19%, #000 58%, transparent 93%);
+  opacity: 0.63;
+}
+
+.side-dust .beam-dust span {
+  inset: 5% 7% 3%;
+  background-size: 100% 100%;
+}
+
+/* Только боковая пыль оседает вниз по лучам. */
+.side-dust .beam-dust span {
+  animation-name: beam-dust-fall;
+}
+
+@keyframes beam-dust-fall {
+  0% { transform: translate(-2%, -16%); opacity: 0; }
+  27%, 66% { opacity: 0.8; }
+  100% { transform: translate(3%, 20%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-dust .beam-dust span { animation: none; }
+}

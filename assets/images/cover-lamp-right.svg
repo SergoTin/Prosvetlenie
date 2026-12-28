@@ -1,0 +1,17 @@
+<svg width="288" height="553" viewBox="0 0 288 553" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+
+
+<path d="M106.5 203H179.5L287.5 553H0L106.5 203Z" fill="url(#paint0_linear_5_155)"/>
+
+<rect x="142" width="4" height="162" fill="#C25C36"/>
+<path d="M180 203C180 196.434 179.056 189.932 177.222 183.866C175.387 177.8 172.699 172.288 169.309 167.645C165.92 163.002 161.896 159.319 157.468 156.806C153.04 154.293 148.293 153 143.5 153C138.707 153 133.96 154.293 129.532 156.806C125.104 159.319 121.08 163.002 117.691 167.645C114.301 172.288 111.613 177.8 109.778 183.866C107.944 189.932 107 196.434 107 203L143.5 203H180Z" fill="#C25C36"/>
+<ellipse cx="143.5" cy="202.5" rx="36.5" ry="6.5" fill="#E6AF26"/>
+<defs>
+<linearGradient id="paint0_linear_5_155" x1="145.5" y1="203" x2="145.5" y2="542" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E6AF26" stop-opacity="0.46"/>
+<stop offset="1" stop-color="#073D32" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
+

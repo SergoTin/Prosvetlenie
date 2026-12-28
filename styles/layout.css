@@ -114,10 +114,6 @@
 
 .copy.one-line { white-space: nowrap; }
 
-
-
-
-/* Лампы и их лучи качаются вокруг точки крепления. */
 .swaying-lamp { animation: lamp-sway 4.2s ease-in-out infinite; }
 .swaying-lamp--right { animation-delay: -1.5s; }
 
@@ -207,8 +203,6 @@
     radial-gradient(circle at 92% 24%, #ffebbacc 0 1.05px, transparent 1.90px);
 }
 
-
-/* Пыль дрейфует внутри конуса, который качается вместе с лампой. */
 .side-dust {
   pointer-events: none;
 }
@@ -226,7 +220,6 @@
   background-size: 100% 100%;
 }
 
-/* Только боковая пыль оседает вниз по лучам. */
 .side-dust .beam-dust span {
   animation-name: beam-dust-fall;
 }
@@ -239,4 +232,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .side-dust .beam-dust span { animation: none; }
+}
+
+.variant-phone .phone-lamp-cord {
+  background: #c25c36;
 }
